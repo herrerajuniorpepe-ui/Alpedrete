@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madrid Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        .clock-container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 300;
+        }
+
+        #time {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        #date {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        #timezone {
+            margin-top: 0.5rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <h1>Madrid, Spain</h1>
+        <div id="time">--:--:--</div>
+        <div id="date"></div>
+        <div id="timezone">Europe/Madrid</div>
+    </div>
+
+    <script>
+        function updateMadridTime() {
+            const now = new Date();
+
+            const timeOptions = {
+                timeZone: 'Europe/Madrid',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+
+            const dateOptions = {
+                timeZone: 'Europe/Madrid',
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+
+            document.getElementById('time').textContent =
+                now.toLocaleTimeString('en-GB', timeOptions);
+
+            document.getElementById('date').textContent =
+                now.toLocaleDateString('en-GB', dateOptions);
+        }
+
+        updateMadridTime();
+        setInterval(updateMadridTime, 1000);
+    </script>
+</body>
+</html>
